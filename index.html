@@ -1,0 +1,1129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Examination Booklet — Neuropsychiatric Screening</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@400;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F3EEE1;
+    --panel:#FBF8F0;
+    --ink:#20281F;
+    --ink-soft:#4B5245;
+    --service:#2F4A3C;
+    --service-dark:#1D2E24;
+    --brass:#A98547;
+    --brass-light:#D9BE86;
+    --alert:#8B2E2E;
+    --alert-bg:#F3E2DF;
+    --ok:#2F4A3C;
+    --ok-bg:#E4E9DF;
+    --line:#C9BFA0;
+    --shadow: 0 2px 10px rgba(32,40,31,0.10);
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:
+      repeating-linear-gradient(180deg, rgba(0,0,0,0) 0px, rgba(0,0,0,0) 27px, rgba(201,191,160,0.28) 28px),
+      var(--paper);
+    color:var(--ink);
+    font-family:'IBM Plex Sans', sans-serif;
+    min-height:100vh;
+  }
+  .display{font-family:'Roboto Slab', serif;}
+  .mono{font-family:'IBM Plex Mono', monospace;}
+
+  /* ===== Shell ===== */
+  .shell{max-width:920px;margin:0 auto;padding:20px 18px 80px;}
+
+  header.masthead{
+    display:flex;align-items:center;gap:16px;
+    padding:18px 22px;
+    background:var(--service-dark);
+    color:var(--paper);
+    border-radius:6px;
+    box-shadow:var(--shadow);
+    margin-bottom:18px;
+    position:relative;
+    overflow:hidden;
+  }
+  header.masthead::after{
+    content:"";position:absolute;inset:0;
+    background:repeating-linear-gradient(135deg, rgba(217,190,134,0.05) 0 2px, transparent 2px 14px);
+    pointer-events:none;
+  }
+  .seal{width:52px;height:52px;flex:none;}
+  .masthead-text{flex:1;min-width:0;}
+  .masthead-text .eyebrow{
+    font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.14em;
+    color:var(--brass-light);text-transform:uppercase;margin:0 0 2px;
+  }
+  .masthead-text h1{font-size:20px;margin:0;font-weight:700;line-height:1.25;}
+  .masthead-text .sub{font-size:12.5px;color:#C8CFC1;margin-top:3px;}
+  .stopwatch{
+    text-align:right;font-family:'IBM Plex Mono',monospace;flex:none;
+  }
+  .stopwatch .label{font-size:10px;letter-spacing:.12em;color:var(--brass-light);text-transform:uppercase;}
+  .stopwatch .time{font-size:20px;font-weight:600;color:var(--paper);}
+
+  /* ===== Tabs ===== */
+  .tabs{
+    display:flex;gap:2px;margin-bottom:0;overflow-x:auto;
+    border-bottom:2px solid var(--service-dark);
+  }
+  .tab{
+    font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.03em;
+    padding:10px 14px;background:#E8E1CE;color:var(--ink-soft);
+    border:1px solid var(--line);border-bottom:none;border-radius:6px 6px 0 0;
+    cursor:pointer;white-space:nowrap;user-select:none;
+    display:flex;align-items:center;gap:7px;
+  }
+  .tab .n{
+    display:inline-flex;align-items:center;justify-content:center;
+    width:16px;height:16px;border-radius:50%;background:var(--line);
+    color:var(--panel);font-size:10px;
+  }
+  .tab.active{background:var(--panel);color:var(--ink);font-weight:600;border-color:var(--service-dark);}
+  .tab.active .n{background:var(--brass);}
+  .tab.locked{opacity:.5;cursor:not-allowed;}
+  .tab .done-mark{color:var(--service);font-weight:700;}
+
+  .page{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-top:none;
+    border-radius:0 0 8px 8px;
+    padding:26px 24px 30px;
+    box-shadow:var(--shadow);
+  }
+
+  .section-head{margin-bottom:18px;padding-bottom:14px;border-bottom:1px dashed var(--line);}
+  .section-head .kicker{
+    font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--brass);
+    letter-spacing:.14em;text-transform:uppercase;margin:0 0 4px;
+  }
+  .section-head h2{margin:0 0 6px;font-size:22px;}
+  .section-head p{margin:0;color:var(--ink-soft);font-size:13.5px;line-height:1.55;}
+
+  .subhead{
+    font-family:'Roboto Slab',serif;font-weight:600;font-size:14.5px;
+    margin:26px 0 10px;padding:5px 0 5px 10px;border-left:3px solid var(--brass);
+    color:var(--service-dark);
+  }
+
+  /* ===== Cover ===== */
+  .cover{text-align:center;padding:36px 18px 10px;}
+  .cover .seal-big{width:110px;height:110px;margin:0 auto 14px;}
+  .cover h1{font-size:26px;margin:0 0 6px;}
+  .cover .tagline{color:var(--ink-soft);font-size:14px;max-width:480px;margin:0 auto 26px;line-height:1.6;}
+  .cover-form{
+    text-align:left;max-width:420px;margin:0 auto 22px;
+    background:#fff;border:1px solid var(--line);border-radius:8px;padding:18px 20px;
+  }
+  .field{margin-bottom:14px;}
+  .field label{
+    display:block;font-family:'IBM Plex Mono',monospace;font-size:10.5px;
+    letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:5px;
+  }
+  .field input{
+    width:100%;padding:9px 10px;border:none;border-bottom:2px solid var(--line);
+    background:transparent;font-family:'IBM Plex Sans';font-size:14.5px;color:var(--ink);
+  }
+  .field input:focus{outline:none;border-bottom-color:var(--service);}
+
+  .btn{
+    font-family:'IBM Plex Mono',monospace;font-size:12.5px;font-weight:600;
+    letter-spacing:.05em;text-transform:uppercase;
+    padding:12px 26px;border-radius:5px;border:1px solid var(--service-dark);
+    background:var(--service-dark);color:var(--paper);cursor:pointer;
+    transition:transform .08s ease;
+  }
+  .btn:hover{transform:translateY(-1px);}
+  .btn:active{transform:translateY(0);}
+  .btn.ghost{background:transparent;color:var(--service-dark);}
+  .btn.small{padding:7px 14px;font-size:11px;}
+  .btn:disabled{opacity:.4;cursor:not-allowed;transform:none;}
+  .btn-row{display:flex;justify-content:space-between;gap:10px;margin-top:28px;}
+
+  /* ===== Question blocks ===== */
+  .q-block{
+    padding:16px 0;border-bottom:1px solid var(--line);
+  }
+  .q-block:last-child{border-bottom:none;}
+  .q-head{display:flex;gap:12px;align-items:flex-start;margin-bottom:12px;}
+  .q-num{
+    flex:none;width:26px;height:26px;border-radius:50%;
+    background:var(--service-dark);color:var(--brass-light);
+    display:flex;align-items:center;justify-content:center;
+    font-family:'IBM Plex Mono';font-size:12px;font-weight:600;
+  }
+  .q-text{font-size:14.5px;line-height:1.55;padding-top:3px;}
+  .q-text b{color:var(--service-dark);}
+
+  .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px;padding-left:38px;}
+  .opt{
+    display:flex;align-items:center;gap:9px;padding:8px 10px;
+    border:1px solid var(--line);border-radius:6px;cursor:pointer;background:#fff;
+    font-size:13.5px;
+  }
+  .opt:hover{border-color:var(--brass);}
+  .bubble{
+    flex:none;width:20px;height:20px;border-radius:50%;border:2px solid var(--ink-soft);
+    display:flex;align-items:center;justify-content:center;font-size:10px;font-family:'IBM Plex Mono';
+    color:transparent;
+  }
+  .opt.selected{border-color:var(--service-dark);background:var(--ok-bg);}
+  .opt.selected .bubble{background:var(--service-dark);border-color:var(--service-dark);color:var(--paper);}
+  .opt.correct{border-color:var(--service);background:var(--ok-bg);}
+  .opt.correct .bubble{background:var(--service);border-color:var(--service);color:#fff;}
+  .opt.incorrect{border-color:var(--alert);background:var(--alert-bg);}
+  .opt.incorrect .bubble{background:var(--alert);border-color:var(--alert);color:#fff;}
+
+  .tf-row{display:flex;gap:10px;padding-left:38px;}
+  .tf-btn{
+    padding:8px 22px;border-radius:6px;border:1px solid var(--line);background:#fff;
+    cursor:pointer;font-family:'IBM Plex Mono';font-size:12.5px;font-weight:600;letter-spacing:.04em;
+  }
+  .tf-btn.selected{background:var(--service-dark);border-color:var(--service-dark);color:var(--paper);}
+
+  .short-input{
+    margin-left:38px;width:calc(100% - 38px);max-width:480px;
+    padding:8px 10px;border:none;border-bottom:2px solid var(--line);
+    background:transparent;font-size:14px;font-family:'IBM Plex Sans';
+  }
+  .short-input:focus{outline:none;border-bottom-color:var(--service);}
+  textarea.sct{
+    margin-left:38px;width:calc(100% - 38px);max-width:560px;
+    border:none;border-bottom:2px solid var(--line);background:transparent;
+    resize:none;font-family:'IBM Plex Sans';font-size:14px;padding:6px 10px 8px;
+    min-height:32px;
+  }
+  textarea.sct:focus{outline:none;border-bottom-color:var(--service);}
+
+  .grade-tag{
+    margin-left:38px;margin-top:6px;font-family:'IBM Plex Mono';font-size:11px;
+    padding:3px 8px;border-radius:4px;display:inline-block;
+  }
+  .grade-tag.ok{background:var(--ok-bg);color:var(--service-dark);}
+  .grade-tag.bad{background:var(--alert-bg);color:var(--alert);}
+  .grade-tag.review{background:#EEE6CF;color:#7A5B21;}
+
+  .mini-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;padding-left:38px;}
+  .mini-grid .field{margin:0;}
+  .mini-grid input{border:1px solid var(--line);border-radius:5px;padding:8px 9px;background:#fff;}
+
+  /* progress */
+  .progress-wrap{margin:16px 0 4px;padding-left:2px;}
+  .progress-bar{height:6px;background:#E8E1CE;border-radius:3px;overflow:hidden;}
+  .progress-fill{height:100%;background:var(--brass);transition:width .2s ease;}
+  .progress-label{font-family:'IBM Plex Mono';font-size:10.5px;color:var(--ink-soft);margin-top:5px;}
+
+  /* ===== Results ===== */
+  .score-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:18px 0 26px;}
+  .score-card{
+    background:#fff;border:1px solid var(--line);border-radius:8px;padding:16px;position:relative;overflow:hidden;
+  }
+  .score-card .dom{font-family:'IBM Plex Mono';font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);}
+  .score-card .val{font-family:'Roboto Slab';font-size:30px;font-weight:700;color:var(--service-dark);margin-top:4px;}
+  .score-card .val span{font-size:15px;color:var(--ink-soft);font-weight:400;}
+
+  .stamp{
+    position:absolute;top:10px;right:10px;
+    border:3px solid var(--alert);color:var(--alert);
+    font-family:'IBM Plex Mono';font-weight:700;font-size:11px;
+    padding:4px 8px;border-radius:6px;transform:rotate(9deg);
+    letter-spacing:.06em;opacity:.85;
+  }
+  .stamp.pass{border-color:var(--service);color:var(--service);}
+
+  .review-item{padding:10px 0;border-bottom:1px solid var(--line);font-size:13.5px;}
+  .review-item .lbl{font-family:'IBM Plex Mono';font-size:10.5px;color:var(--ink-soft);}
+  .review-item .val{margin-top:2px;color:var(--ink);white-space:pre-wrap;}
+  .note{
+    background:#EEE6CF;border-left:3px solid var(--brass);padding:12px 14px;border-radius:0 6px 6px 0;
+    font-size:13px;color:#5A4A22;line-height:1.55;margin:14px 0;
+  }
+
+  .flow-count{display:flex;gap:16px;flex-wrap:wrap;margin-top:6px;}
+  .flow-count .chip{
+    font-family:'IBM Plex Mono';font-size:12px;padding:6px 12px;border-radius:20px;
+    background:var(--ok-bg);color:var(--service-dark);border:1px solid var(--line);
+  }
+
+  @media(max-width:600px){
+    .masthead-text h1{font-size:16px;}
+    .opts{grid-template-columns:1fr;}
+    header.masthead{flex-wrap:wrap;}
+    .stopwatch{text-align:left;}
+  }
+</style>
+</head>
+<body>
+<div class="shell" id="app"></div>
+
+<script>
+/* =================== DATA =================== */
+
+const COGNITIVE = [
+ {n:1, sub:"Spatial & Abstract Reasoning", q:"Which number comes next in the sequence: 3, 6, 12, 24, 48, __?", opts:["60","72","96","108"], correct:2},
+ {n:2, sub:"Spatial & Abstract Reasoning", q:"Complete the pattern: A1, C3, E5, G7, __?", opts:["H8","I9","I8","J10"], correct:1},
+ {n:3, sub:"Spatial & Abstract Reasoning", q:"Which letter is missing: Z, X, V, T, R, __?", opts:["P","Q","O","N"], correct:0},
+ {n:4, sub:"Spatial & Abstract Reasoning", q:"Select the odd one out:", opts:["Triangle","Square","Sphere","Pentagon"], correct:2},
+ {n:5, sub:"Spatial & Abstract Reasoning", q:"If a shape is folded along its vertical axis, which figure is its mirror image?", opts:["Inverse shape","Rotated shape 180°","Reflected left-to-right","Identical without change"], correct:2},
+ {n:6, sub:"Logical & Verbal Aptitude", q:"DOCTOR is to HOSPITAL as TEACHER is to:", opts:["STUDENT","SCHOOL","BOOK","CLASSROOM"], correct:1},
+ {n:7, sub:"Logical & Verbal Aptitude", q:"FIRE is to ASH as EXPLOSION is to:", opts:["BOMB","DEBRIS","SOUND","HEAT"], correct:1},
+ {n:8, sub:"Logical & Verbal Aptitude", q:"If all OFFICERS are LEADERS, and some LEADERS are HEROES, which of the following MUST be true?", opts:["All officers are heroes.","Some leaders are officers.","No heroes are officers.","All heroes are leaders."], correct:1},
+ {n:9, sub:"Logical & Verbal Aptitude", q:"Find the synonym of TENACIOUS:", opts:["Weak","Persistent","Flexible","Careless"], correct:1},
+ {n:10, sub:"Logical & Verbal Aptitude", q:"Find the antonym of INTEGRITY:", opts:["Dishonesty","Loyalty","Courage","Honor"], correct:0},
+ {n:11, sub:"Numerical Reasoning", q:"A patrol unit travels at 60 km/h. How far will it travel in 2.5 hours?", opts:["120 km","140 km","150 km","180 km"], correct:2},
+ {n:12, sub:"Numerical Reasoning", q:"A team consists of 12 male and 8 female officers. What percentage of the team is female?", opts:["35%","40%","45%","60%"], correct:1},
+ {n:13, sub:"Numerical Reasoning", q:"An equipment budget of ₱50,000 was reduced by 15%. What is the new budget?", opts:["₱40,000","₱42,500","₱45,000","₱47,500"], correct:1},
+ {n:14, sub:"Numerical Reasoning", q:"Solve for x: 3x + 15 = 45", opts:["5","10","12","15"], correct:1},
+ {n:15, sub:"Numerical Reasoning", q:"If 5 officers can process 25 applications in 1 hour, how many applications can 10 officers process in 2 hours?", opts:["50","75","100","125"], correct:2},
+ {n:16, sub:"Situational Judgment", q:"While on duty, you notice a senior colleague making a minor procedure error. What should you do?", opts:["Ignore it completely to avoid conflict.","Report them immediately to the highest authority.","Politely inform them privately or follow prescribed reporting protocol.","Post about the incident on social media."], correct:2},
+ {n:17, sub:"Situational Judgment", q:"You receive two urgent tasks from two different superiors at the same time. You should:", opts:["Do the easier task first.","Refuse both tasks.","Inform both superiors about the conflict and clarify priority.","Pick one randomly without telling anyone."], correct:2},
+ {n:18, sub:"Situational Judgment", q:"What is the main purpose of standard operating procedures (SOPs)?", opts:["To restrict personal freedom.","To ensure safety, consistency, and accountability.","To slow down field operations.","To protect officers from doing hard work."], correct:1},
+ {n:19, sub:"Situational Judgment", q:"An angry citizen approaches your desk yelling. How do you respond?", opts:["Yell back to maintain authority.","Calmly listen, remain professional, and address the issue.","Ignore the citizen until they walk away.","Demand that security escort them out immediately without listening."], correct:1},
+ {n:20, sub:"Situational Judgment", q:"If you make an honest mistake during a shift report, you should:", opts:["Hide the error and hope no one notices.","Blame a teammate.","Promptly notify your supervisor and correct the report.","Alter past records secretly."], correct:2},
+ {n:21, sub:"Spatial Direction & Memory", q:"You face North, turn 90° right, then 180° left. Which direction are you facing?", opts:["North","South","East","West"], correct:3},
+ {n:22, sub:"Spatial Direction & Memory", q:"If a vehicle travels 3 km East, then 4 km North, what is the shortest straight-line distance back to the starting point?", opts:["5 km","6 km","7 km","8 km"], correct:0},
+ {n:23, sub:"Spatial Direction & Memory", q:'Read the phrase: "ALWAYS MAINTAIN INTEGRITY UNDER PRESSURE." How many vowels are in this sentence?', opts:["10","12","13","14"], correct:2},
+ {n:24, sub:"Spatial Direction & Memory", q:"Which word does NOT belong with the others?", opts:["Sergeant","Captain","Lieutenant","Civilian"], correct:3},
+ {n:25, sub:"Spatial Direction & Memory", q:"Which fraction is the largest?", opts:["3/4","5/8","2/3","7/10"], correct:0},
+];
+
+const BEHAVIORAL = [
+ "I generally control my temper even when provoked.",
+ "I often feel that people are working against me behind my back.",
+ "I follow rules even when no supervisor is watching.",
+ "I lose my patience quickly when standing in long lines.",
+ "I prefer working in a team rather than working completely alone.",
+ "I have thought about taking revenge on someone who wronged me.",
+ "I can perform well under tight deadlines and high stress.",
+ "I frequently worry about things I cannot control.",
+ "I respect authority figures even when I disagree with their opinion.",
+ "I sometimes feel like breaking things when I get angry.",
+ "I am willing to admit when I have made a mistake.",
+ "I find it difficult to sleep because of racing thoughts.",
+ "I treat everyone with equal respect regardless of their background.",
+ "I feel nervous when speaking in front of a group of people.",
+ "I have never told a lie in my entire life.",
+ "I adapt quickly to sudden changes in plans or duties.",
+ "I often feel hopeless about the future.",
+ "I take full responsibility for the outcomes of my actions.",
+ "I get irritated when people ask me simple questions.",
+ "I am comfortable following strict orders from higher-ups.",
+ "I sometimes hear voices that other people cannot hear.",
+ "I keep my promises to colleagues and superiors.",
+ "I feel sad for days without any clear reason.",
+ "I handle constructive criticism without getting defensive.",
+ "I enjoy taking extreme physical risks just for fun.",
+ "I maintain a positive outlook during difficult situations.",
+ "I find it hard to trust other people's motives.",
+ "I complete my tasks on time without needing constant reminders.",
+ "I occasionally feel overwhelmed by my duties.",
+ "I place public service above personal comfort.",
+ "I have trouble controlling my impulses when tempted.",
+ "I can manage conflict calmly without resorting to shouting.",
+ "I feel that life has treated me unfairly.",
+ "I respect regulations regarding safety and equipment use.",
+ "I get angry when someone points out my errors.",
+ "I value honesty over personal gain.",
+ "I often regret things I say during arguments.",
+ "I am dedicated to serving my country and community.",
+ "I believe most people will cheat if they know they won't get caught.",
+ "I can stay calm during emergencies.",
+ "I find it difficult to concentrate on one task for a long time.",
+ "I prioritize team success over individual recognition.",
+ "I have used illegal substances or abused prescription drugs.",
+ "I am comfortable working long hours or night shifts.",
+ "I hold grudges against people for a long time.",
+ "I practice self-discipline in my everyday habits.",
+ "I feel like running away when facing tough problems.",
+ "I take care of government or company equipment as if it were my own.",
+ "I feel that rules are made to be broken when inconvenient.",
+ "I am motivated to continuously improve my skills.",
+].map((s,i)=>({n:26+i, text:s}));
+
+/* ---------- Behavioral & Personality Inventory — scoring key ----------
+   Real T/F inventories don't have a "correct" answer; they score each
+   item against a keyed (adaptive) direction and group items into trait
+   clusters, the way MMPI-style instruments do. Reused here:
+   - BEHAVIORAL_KEY: which response (T or F) counts as the adaptive one.
+     Items 40, 54, 62 are intentionally left out of scoring (40 is a
+     validity/consistency check; 54 and 62 are near-universal admissions
+     that don't discriminate well and would unfairly penalize candor).
+   - CLUSTERS: groups items into five trait dimensions.
+   - CRITICAL_ITEMS: sensitive items surfaced individually for a human
+     examiner's follow-up conversation when answered in the non-adaptive
+     direction — never auto-labeled with a diagnosis. -------------------- */
+const BEHAVIORAL_KEY = {
+  26:'T',27:'F',28:'T',29:'F',30:'T',31:'F',32:'T',33:'F',34:'T',35:'F',
+  36:'T',37:'F',38:'T',39:'F',41:'T',42:'F',43:'T',44:'F',45:'T',46:'F',
+  47:'T',48:'F',49:'T',50:'F',51:'T',52:'F',53:'T',55:'T',56:'F',57:'T',
+  58:'F',59:'T',60:'F',61:'T',63:'T',64:'F',65:'T',66:'F',67:'T',68:'F',
+  69:'T',70:'F',71:'T',72:'F',73:'T',74:'F',75:'T',
+};
+const CLUSTERS = [
+  {name:"Emotional Regulation & Stress Tolerance", items:[26,29,32,37,42,44,48,51,60,65]},
+  {name:"Integrity & Rule Orientation", items:[28,36,43,47,55,59,61,63,73,74,75]},
+  {name:"Impulse Control & Risk Behavior", items:[31,35,50,56,64,68,70]},
+  {name:"Interpersonal Trust & Team Orientation", items:[27,30,34,38,45,49,52,57,67,69,71]},
+  {name:"Resilience & Adaptability", items:[39,41,46,53,58,66,72]},
+];
+const CRITICAL_ITEMS = {
+  31:"Thoughts of revenge — worth a calm follow-up conversation, not a red flag on its own.",
+  35:"Urge to break things when angry — ask about current coping strategies.",
+  42:"Persistent hopelessness — check in directly and warmly before reading anything else into it.",
+  46:"Hearing things others don't — always follow up directly and kindly; never self-diagnose from a checklist.",
+  48:"Extended low mood without a clear cause — worth asking about directly, person to person.",
+  58:"Feeling life has been unfair — useful context for a conversation, not a verdict.",
+  68:"Substance use or prescription misuse — a factual disclosure item; route to the appointed examiner.",
+};
+
+const SCT = [
+ "My greatest goal in life is",
+ "When I am under pressure, I",
+ "My supervisors are",
+ "I feel happiest when",
+ "When someone criticizes my work, I",
+ "My family thinks I am",
+ "Rules and regulations exist to",
+ "When faced with a difficult challenge, I",
+ "People who break the law should",
+ "My main strength is",
+ "When I make a mistake, I",
+ "Working in a team is",
+ "My future looks",
+ "When I feel angry, I",
+ "Authority figures deserve",
+ "Failure teaches me to",
+ "I am most proud of",
+ "Serving the public requires",
+ "When things go wrong, I",
+ "My colleagues can count on me to",
+ "Disagreements are best solved by",
+ "Stressful situations make me",
+ "I want to join the service because",
+ "Leadership means",
+ "I believe my life is",
+].map((s,i)=>({n:76+i, stem:s}));
+
+const REG_WORDS = ["Apple","Table","Penny","Elephant","Green"];
+
+/* =================== STATE =================== */
+const state = {
+  started:false,
+  applicant:{name:"", exam_date: new Date().toISOString().slice(0,10)},
+  tab:"cover",
+  startTime:null,
+  cog:{}, // n -> selected idx
+  beh:{}, // n -> 'T'/'F'
+  sct:{}, // n -> text
+  np:{},  // neuropsych answers by item n
+  submitted:false,
+};
+
+const TABS = [
+ {id:"cover", label:"Cover"},
+ {id:"p1", label:"Part I · Cognitive", count:25},
+ {id:"p2", label:"Part II · Inventory", count:50},
+ {id:"p3", label:"Part III · Sentence Compl.", count:25},
+ {id:"np", label:"Neuropsych Battery", count:40},
+ {id:"results", label:"Results"},
+];
+
+function completion(tabId){
+  if(tabId==="p1") return Object.keys(state.cog).length;
+  if(tabId==="p2") return Object.keys(state.beh).length;
+  if(tabId==="p3") return Object.values(state.sct).filter(v=>v && v.trim()).length;
+  if(tabId==="np") return Object.keys(state.np).filter(k=>state.np[k]!==undefined && state.np[k]!=="").length;
+  return 0;
+}
+
+/* =================== RENDER HELPERS =================== */
+const $ = sel => document.querySelector(sel);
+const el = (html) => { const d=document.createElement('div'); d.innerHTML=html.trim(); return d.firstChild; };
+
+function sealSVG(size){
+  return `<svg class="seal" width="${size}" height="${size}" viewBox="0 0 100 100">
+    <circle cx="50" cy="50" r="46" fill="none" stroke="#D9BE86" stroke-width="2.5"/>
+    <circle cx="50" cy="50" r="38" fill="none" stroke="#D9BE86" stroke-width="1"/>
+    <path d="M50 20 L55 40 L76 40 L59 52 L65 72 L50 60 L35 72 L41 52 L24 40 L45 40 Z" fill="#D9BE86"/>
+    <text x="50" y="90" text-anchor="middle" font-family="IBM Plex Mono" font-size="7" fill="#D9BE86" letter-spacing="1">EST. READINESS</text>
+  </svg>`;
+}
+
+function fmtTime(ms){
+  const s = Math.floor(ms/1000);
+  const m = String(Math.floor(s/60)).padStart(2,'0');
+  const ss = String(s%60).padStart(2,'0');
+  return `${m}:${ss}`;
+}
+
+let timerInterval=null;
+function startTimer(){
+  state.startTime = Date.now();
+  timerInterval = setInterval(()=>{
+    const t = $('#stopwatch-time');
+    if(t) t.textContent = fmtTime(Date.now()-state.startTime);
+  },1000);
+}
+
+/* =================== MAIN RENDER =================== */
+function render(){
+  const app = $('#app');
+  app.innerHTML = "";
+  if(!state.started){
+    app.appendChild(renderCover());
+    return;
+  }
+  app.appendChild(renderMasthead());
+  app.appendChild(renderTabs());
+  const page = el(`<div class="page" id="page"></div>`);
+  app.appendChild(page);
+  if(state.tab==="p1") page.appendChild(renderPart1());
+  else if(state.tab==="p2") page.appendChild(renderPart2());
+  else if(state.tab==="p3") page.appendChild(renderPart3());
+  else if(state.tab==="np") page.appendChild(renderNeuropsych());
+  else if(state.tab==="results") page.appendChild(renderResults());
+  else page.appendChild(renderPart1());
+}
+
+function renderMasthead(){
+  return el(`
+  <header class="masthead">
+    ${sealSVG(52)}
+    <div class="masthead-text">
+      <p class="eyebrow">Uniformed Services Examination Practice</p>
+      <h1>Neuropsychiatric Screening — Examination Booklet</h1>
+      <div class="sub">${state.applicant.name || "Unnamed Applicant"} · Booklet dated ${state.applicant.exam_date}</div>
+    </div>
+    <div class="stopwatch">
+      <div class="label">Elapsed</div>
+      <div class="time" id="stopwatch-time">00:00</div>
+    </div>
+  </header>`);
+}
+
+function renderTabs(){
+  const wrap = el(`<div class="tabs"></div>`);
+  TABS.forEach(t=>{
+    if(t.id==="cover") return;
+    const done = t.count ? completion(t.id) : 0;
+    const full = t.count && done>=t.count;
+    const b = el(`<div class="tab ${state.tab===t.id?'active':''}">
+        <span class="n">${TABS.indexOf(t)}</span>
+        <span>${t.label}</span>
+        ${t.count?`<span class="mono" style="font-size:10px;color:var(--ink-soft)">${done}/${t.count}</span>`:''}
+        ${full?'<span class="done-mark">✓</span>':''}
+      </div>`);
+    b.addEventListener('click', ()=>{ state.tab=t.id; render(); window.scrollTo({top:0,behavior:'smooth'}); });
+    wrap.appendChild(b);
+  });
+  return wrap;
+}
+
+/* ---------- Cover ---------- */
+function renderCover(){
+  const wrap = el(`
+  <div class="page cover" style="margin-top:24px;">
+    ${sealSVG(110).outerHTML ? '' : ''}
+  </div>`);
+  wrap.innerHTML = `
+    <div style="display:flex;justify-content:center;margin-bottom:14px;">${sealSVG(96)}</div>
+    <h1 class="display">Neuropsychiatric Screening<br>Examination Booklet</h1>
+    <p class="tagline">A self-administered practice booklet modeled on the written portion of the Philippine Uniformed Services (PNP · BFP · BJMP · AFP · BuCor) neuropsychiatric examination — cognitive aptitude, behavioral inventory, sentence completion, and a clinical screening battery.</p>
+    <div class="cover-form">
+      <div class="field"><label>Applicant Name</label><input id="in-name" placeholder="Juan Dela Cruz" value="${state.applicant.name}"></div>
+      <div class="field"><label>Examination Date</label><input id="in-date" type="date" value="${state.applicant.exam_date}"></div>
+    </div>
+    <button class="btn" id="start-btn">Begin Examination</button>
+    <p style="margin-top:16px;font-size:11.5px;color:var(--ink-soft);max-width:420px;margin-left:auto;margin-right:auto;">This booklet is for self-practice only and is not an official examination instrument. Answers are stored only in this browser session.</p>
+  `;
+  wrap.querySelector('#start-btn').addEventListener('click', ()=>{
+    state.applicant.name = wrap.querySelector('#in-name').value.trim();
+    state.applicant.exam_date = wrap.querySelector('#in-date').value || state.applicant.exam_date;
+    state.started = true;
+    state.tab = "p1";
+    startTimer();
+    render();
+  });
+  return wrap;
+}
+
+/* ---------- Part I: Cognitive ---------- */
+function renderPart1(){
+  const frag = document.createDocumentFragment();
+  frag.appendChild(el(`
+    <div class="section-head">
+      <p class="kicker">Part I · Items 1–25</p>
+      <h2>Cognitive &amp; Aptitude Test</h2>
+      <p>Choose the single best answer for each item. Spatial reasoning, verbal-logical aptitude, numerical reasoning, situational judgment, and directional memory.</p>
+    </div>
+  `));
+  let curSub = null;
+  COGNITIVE.forEach(item=>{
+    if(item.sub !== curSub){ curSub = item.sub; frag.appendChild(el(`<div class="subhead">${curSub}</div>`)); }
+    const block = el(`<div class="q-block">
+      <div class="q-head"><div class="q-num">${item.n}</div><div class="q-text">${item.q}</div></div>
+      <div class="opts"></div>
+    </div>`);
+    const optsWrap = block.querySelector('.opts');
+    item.opts.forEach((optText, idx)=>{
+      const letter = "ABCD"[idx];
+      const selected = state.cog[item.n]===idx;
+      const o = el(`<div class="opt ${selected?'selected':''}">
+        <div class="bubble">${letter}</div><div>${optText}</div>
+      </div>`);
+      o.addEventListener('click', ()=>{ state.cog[item.n]=idx; render(); scrollToTab(item.n,'p1'); });
+      optsWrap.appendChild(o);
+    });
+    frag.appendChild(block);
+  });
+  frag.appendChild(navRow("cover","p2","Part I"));
+  const container = el(`<div></div>`);
+  container.appendChild(frag);
+  return container;
+}
+
+/* ---------- Part II: Behavioral Inventory ---------- */
+function renderPart2(){
+  const frag = document.createDocumentFragment();
+  frag.appendChild(el(`
+    <div class="section-head">
+      <p class="kicker">Part II · Items 26–75</p>
+      <h2>Behavioral &amp; Personality Inventory</h2>
+      <p>Mark True or False based on how you naturally feel or act. There are no right or wrong answers — evaluators look for consistency, emotional stability, and respect for authority, not any single response.</p>
+    </div>
+  `));
+  BEHAVIORAL.forEach(item=>{
+    const block = el(`<div class="q-block">
+      <div class="q-head"><div class="q-num">${item.n}</div><div class="q-text">${item.text}${item.n===40?' <span class="mono" style="font-size:10px;color:var(--brass)">· consistency check</span>':''}</div></div>
+      <div class="tf-row"></div>
+    </div>`);
+    const row = block.querySelector('.tf-row');
+    ["T","F"].forEach(v=>{
+      const b = el(`<div class="tf-btn ${state.beh[item.n]===v?'selected':''}">${v==='T'?'True':'False'}</div>`);
+      b.addEventListener('click', ()=>{ state.beh[item.n]=v; render(); });
+      row.appendChild(b);
+    });
+    frag.appendChild(block);
+  });
+  frag.appendChild(navRow("p1","p3","Part II"));
+  const container = el(`<div></div>`);
+  container.appendChild(frag);
+  return container;
+}
+
+/* ---------- Part III: Sentence Completion ---------- */
+function renderPart3(){
+  const frag = document.createDocumentFragment();
+  frag.appendChild(el(`
+    <div class="section-head">
+      <p class="kicker">Part III · Items 76–100</p>
+      <h2>Sentence Completion Test</h2>
+      <p>Complete each stem with the first thought that comes to mind. Keep responses positive, constructive, emotionally stable, and professional.</p>
+    </div>
+  `));
+  SCT.forEach(item=>{
+    const block = el(`<div class="q-block">
+      <div class="q-head"><div class="q-num">${item.n}</div><div class="q-text"><b>${item.stem}</b> __________</div></div>
+      <textarea class="sct" rows="1" placeholder="Type your completion…">${state.sct[item.n]||''}</textarea>
+    </div>`);
+    const ta = block.querySelector('textarea');
+    ta.addEventListener('input', ()=>{ state.sct[item.n]=ta.value; autoGrow(ta); updateTabsOnly(); });
+    frag.appendChild(block);
+  });
+  frag.appendChild(navRow("p2","np","Part III"));
+  const container = el(`<div></div>`);
+  container.appendChild(frag);
+  setTimeout(()=>container.querySelectorAll('textarea.sct').forEach(autoGrow),0);
+  return container;
+}
+function autoGrow(ta){ ta.style.height='auto'; ta.style.height=(ta.scrollHeight)+'px'; }
+function updateTabsOnly(){
+  const tabsEl = document.querySelector('.tabs');
+  if(tabsEl){ const fresh = renderTabs(); tabsEl.replaceWith(fresh); }
+}
+
+/* ---------- Neuropsych Battery ---------- */
+function npField(n, label, placeholder=""){
+  const block = el(`<div class="q-block">
+    <div class="q-head"><div class="q-num">${n}</div><div class="q-text">${label}</div></div>
+    <input class="short-input" placeholder="${placeholder}" value="${state.np[n]||''}">
+  </div>`);
+  const input = block.querySelector('input');
+  input.addEventListener('input', ()=>{ state.np[n]=input.value; updateTabsOnly(); });
+  return block;
+}
+
+function renderNeuropsych(){
+  const frag = document.createDocumentFragment();
+  frag.appendChild(el(`
+    <div class="section-head">
+      <p class="kicker">Clinical Neuropsychological Screening Battery · Items 1–40</p>
+      <h2>Orientation, Memory &amp; Executive Function</h2>
+      <p>Answer directly and in order. Some items (memory word-list, digit spans, serial subtraction) are auto-checked below each field once you submit; location-specific items are recorded for self/examiner review only.</p>
+    </div>
+  `));
+
+  frag.appendChild(el(`<div class="subhead">Part I · Orientation (Time &amp; Place)</div>`));
+  ["What is the current year?","What is the current season?","What is the current month?","What is today's date (day of the month)?","What is the day of the week today?",
+   "What country are you currently in?","What province or state are you in?","What city or town are you in?","What building or facility are you currently inside?","What floor of the building are you on?"]
+   .forEach((q,i)=>frag.appendChild(npField(i+1,q)));
+
+  frag.appendChild(el(`<div class="subhead">Part II · Immediate Memory Registration</div>`));
+  frag.appendChild(el(`<div class="note">Read carefully, then repeat back immediately: <b>Apple — Table — Penny — Elephant — Green</b>. (You'll be asked to recall these again later without looking back.)</div>`));
+  REG_WORDS.forEach((w,i)=>frag.appendChild(npField(11+i, `Repeat word ${i+1}`)));
+
+  frag.appendChild(el(`<div class="subhead">Part III · Attention, Concentration &amp; Working Memory</div>`));
+  frag.appendChild(el(`<div class="q-block"><div class="q-head"><div class="q-num">A</div><div class="q-text">Serial Subtraction (Serial 7s) — start at 100 and subtract 7 continuously for 5 steps.</div></div>
+    <div class="mini-grid">
+      ${[16,17,18,19,20].map(n=>`<div class="field"><label>Step ${n-15}</label></div>`).join('')}
+    </div></div>`));
+  const s7wrap = el(`<div class="mini-grid" style="margin-top:-8px;"></div>`);
+  [16,17,18,19,20].forEach(n=>{
+    const f = el(`<div class="field"><input placeholder="__" value="${state.np[n]||''}"></div>`);
+    const input = f.querySelector('input');
+    input.addEventListener('input', ()=>{ state.np[n]=input.value; updateTabsOnly(); });
+    s7wrap.appendChild(f);
+  });
+  frag.appendChild(s7wrap);
+
+  frag.appendChild(npField(21,"Spell the word WORLD backwards"));
+  frag.appendChild(npField(22,"Repeat this sequence of digits in exact order: 5 – 8 – 2 – 1 – 9"));
+  frag.appendChild(npField(23,"Repeat this sequence of digits in reverse order: 3 – 7 – 4 – 1"));
+
+  frag.appendChild(el(`<div class="subhead">Part IV · Language &amp; Abstraction</div>`));
+  frag.appendChild(npField(24,"What do you call a device used to tell time on your wrist?"));
+  frag.appendChild(npField(25,"What do you call an instrument used to measure body temperature?"));
+  frag.appendChild(npField(26,"What do you call a book containing definitions of words?"));
+  frag.appendChild(npField(27,"How are a train and a car alike?"));
+  frag.appendChild(npField(28,"How are a ruler and a watch alike?"));
+  frag.appendChild(npField(29,"How are a rose and a tulip alike?"));
+  const fluencyBlock = el(`<div class="q-block">
+    <div class="q-head"><div class="q-num">30</div><div class="q-text">Name as many animals as you can (target: 11 or more). Separate with commas.</div></div>
+    <textarea class="sct" rows="2" placeholder="dog, cat, carabao, …">${state.np[30]||''}</textarea>
+  </div>`);
+  const fta = fluencyBlock.querySelector('textarea');
+  fta.addEventListener('input', ()=>{ state.np[30]=fta.value; autoGrow(fta); updateTabsOnly(); });
+  frag.appendChild(fluencyBlock);
+
+  frag.appendChild(el(`<div class="subhead">Part V · Executive Function &amp; Mental Flexibility</div>`));
+  frag.appendChild(npField(31,"Complete the pattern alternating letters and numbers: A – 1 – B – 2 – C – 3 – D – __?"));
+  frag.appendChild(npField(32,"Which number does NOT belong: 2, 4, 6, 9, 10?"));
+  frag.appendChild(npField(33,'"If today is Tuesday, raise your right hand; otherwise, touch your nose." Assuming today is Tuesday — what should you do?'));
+  frag.appendChild(npField(34,"Complete the analogy: Eye is to Sight as Ear is to __?"));
+  frag.appendChild(npField(35,"What is the opposite of Generous?"));
+
+  frag.appendChild(el(`<div class="subhead">Part VI · Delayed Memory Recall</div>`));
+  frag.appendChild(el(`<div class="note">Without scrolling back — recall the 5 words from Part II.</div>`));
+  for(let i=0;i<5;i++) frag.appendChild(npField(36+i, `Word ${i+1}`));
+
+  frag.appendChild(navRow("p3","results","Neuropsych Battery"));
+  const container = el(`<div></div>`);
+  container.appendChild(frag);
+  setTimeout(()=>container.querySelectorAll('textarea.sct').forEach(autoGrow),0);
+  return container;
+}
+
+/* ---------- Nav row ---------- */
+function navRow(prev,next,label){
+  const row = el(`<div class="btn-row">
+    <button class="btn ghost" id="nav-prev">← Back</button>
+    <div class="progress-label mono" style="align-self:center;">${label} in progress — answers are saved automatically</div>
+    <button class="btn" id="nav-next">Continue →</button>
+  </div>`);
+  row.querySelector('#nav-prev').addEventListener('click', ()=>{ state.tab=prev; render(); window.scrollTo({top:0,behavior:'smooth'}); });
+  row.querySelector('#nav-next').addEventListener('click', ()=>{ state.tab=next; render(); window.scrollTo({top:0,behavior:'smooth'}); });
+  return row;
+}
+function scrollToTab(){}
+
+/* =================== SCORING =================== */
+function scoreCognitive(){
+  let correct=0; const bySub={};
+  COGNITIVE.forEach(item=>{
+    bySub[item.sub] = bySub[item.sub] || {correct:0,total:0};
+    bySub[item.sub].total++;
+    if(state.cog[item.n]===item.correct){ correct++; bySub[item.sub].correct++; }
+  });
+  return {correct, total:COGNITIVE.length, bySub};
+}
+
+function scoreBehavioral(){
+  const vals = Object.values(state.beh);
+  const t = vals.filter(v=>v==='T').length;
+  const f = vals.filter(v=>v==='F').length;
+  const answered = vals.length;
+  const consistencyFlag = state.beh[40]==='T'; // "never told a lie in my life"
+  return {t,f,answered,total:BEHAVIORAL.length,consistencyFlag};
+}
+
+/* ---------- Behavioral & Personality Inventory — evaluation algorithm ----------
+   1. For each cluster, count how many of its items were answered in the
+      keyed (adaptive) direction, but only over items the applicant actually
+      answered — unanswered items are excluded from that cluster's
+      denominator rather than counted against them.
+   2. Convert to a percentage and map it to a 4-tier band (reuses the same
+      band shape as the neuropsych battery for a consistent read).
+   3. Roll all scored items into a single composite percentage.
+   4. Separately scan CRITICAL_ITEMS: any answered in the non-adaptive
+      direction is surfaced as its own follow-up note — kept apart from
+      the numeric score so a single sensitive item can't be misread as a
+      cluster-wide problem.
+   5. Apply the item-40 consistency check as a caveat on the whole result,
+      the same way a real inventory would flag over-idealized responding.
+   This is a self-reflection aid modeled on how uniformed-service
+   inventories are structured — not a validated personality test and not
+   a basis for any real clinical or employment decision. -------------------- */
+const TRAIT_BANDS = [
+  {min:0.85, label:"Strong alignment",     tone:"ok"},
+  {min:0.65, label:"Adequate alignment",   tone:"ok"},
+  {min:0.45, label:"Notable variability",  tone:"review"},
+  {min:0,    label:"Recommend follow-up",  tone:"bad"},
+];
+const BEHAVIORAL_OVERALL_BANDS = [
+  {min:0.85, label:"Consistent, service-ready profile", tone:"ok",
+    note:"Responses lean toward emotional stability, integrity, and team orientation across the board."},
+  {min:0.65, label:"Generally aligned, some variability", tone:"ok",
+    note:"Most clusters look steady; the ones below are worth a second look, not a cause for alarm."},
+  {min:0.45, label:"Mixed profile — discuss with an examiner", tone:"review",
+    note:"Several clusters diverge from the keyed direction. On a real intake this pattern gets talked through with a psychologist, not scored pass/fail."},
+  {min:0,    label:"Wide variability across clusters", tone:"bad",
+    note:"Many responses ran opposite the keyed direction. Treat this as a prompt for an honest follow-up conversation, not a verdict on the person."},
+];
+function evaluateBehavioral(){
+  const clusterEval = CLUSTERS.map(c=>{
+    const answered = c.items.filter(n=>state.beh[n]);
+    const adaptive = answered.filter(n=>state.beh[n]===BEHAVIORAL_KEY[n]);
+    const pct = answered.length ? adaptive.length/answered.length : null;
+    const band = pct===null ? {label:"Not yet answered", tone:"review"} : bandFor(TRAIT_BANDS, pct);
+    return {name:c.name, total:c.items.length, answered:answered.length, adaptive:adaptive.length, pct, band};
+  });
+  const scored = clusterEval.filter(c=>c.pct!==null);
+  const compositePct = scored.length ? scored.reduce((a,c)=>a+c.pct,0)/scored.length : 0;
+  const overall = bandFor(BEHAVIORAL_OVERALL_BANDS, compositePct);
+  const criticalFlags = Object.entries(CRITICAL_ITEMS)
+    .filter(([n])=>state.beh[n] && state.beh[n]!==BEHAVIORAL_KEY[n])
+    .map(([n,note])=>({n, note, text: BEHAVIORAL.find(b=>b.n==n).text}));
+  const answeredCount = Object.keys(state.beh).length;
+  const confidence = Math.round(100*answeredCount/BEHAVIORAL.length);
+  return {clusterEval, compositePct, overall, criticalFlags, confidence};
+}
+
+function norm(s){ return (s||"").trim().toLowerCase().replace(/[^a-z0-9 ]/g,""); }
+
+function scoreNeuropsych(){
+  const items = {}; // n -> {status:'ok'|'bad'|'review', note}
+  const now = new Date();
+  const monthNames=["january","february","march","april","may","june","july","august","september","october","november","december"];
+  const dayNames=["sunday","monday","tuesday","wednesday","thursday","friday","saturday"];
+
+  // 1 year
+  items[1] = norm(state.np[1])===String(now.getFullYear()) ? ok() : bad(`Expected ${now.getFullYear()}`);
+  // 2 season (PH context: wet/rainy Jun-Nov, dry Dec-May)
+  const m = now.getMonth()+1;
+  const wet = m>=6 && m<=11;
+  const seasonOk = ["rainy","wet","habagat","monsoon","dry","summer"].includes(norm(state.np[2]));
+  items[2] = seasonOk ? ok() : review("Self/examiner check — PH seasons: rainy (Jun–Nov) or dry (Dec–May)");
+  // 3 month
+  items[3] = norm(state.np[3])===monthNames[now.getMonth()] ? ok() : bad(`Expected ${monthNames[now.getMonth()]}`);
+  // 4 day of month
+  items[4] = norm(state.np[4])===String(now.getDate()) ? ok() : bad(`Expected ${now.getDate()}`);
+  // 5 weekday
+  items[5] = norm(state.np[5])===dayNames[now.getDay()] ? ok() : bad(`Expected ${dayNames[now.getDay()]}`);
+  // 6-10 location — self review
+  for(let n=6;n<=10;n++) items[n] = state.np[n] ? review("Recorded — verify against applicant's actual location") : review("Not answered");
+
+  // 11-15 registration
+  REG_WORDS.forEach((w,i)=>{ const n=11+i; items[n] = norm(state.np[n])===norm(w) ? ok() : bad(`Expected "${w}"`); });
+
+  // 16-20 serial 7s
+  let expected=100; const chain=[];
+  [16,17,18,19,20].forEach(n=>{ expected -= 7; chain.push(expected); });
+  [16,17,18,19,20].forEach((n,i)=>{ items[n] = norm(state.np[n])===String(chain[i]) ? ok() : bad(`Expected ${chain[i]}`); });
+
+  // 21 world backwards
+  items[21] = norm(state.np[21])==="dlrow" ? ok() : bad('Expected "DLROW"');
+  // 22 digit span forward
+  items[22] = (state.np[22]||"").replace(/[^0-9]/g,"")==="58219" ? ok() : bad("Expected 5-8-2-1-9");
+  // 23 digit span reverse
+  items[23] = (state.np[23]||"").replace(/[^0-9]/g,"")==="1473" ? ok() : bad("Expected 1-4-7-3 (reverse of 3-7-4-1)");
+
+  // 24-26 naming
+  items[24] = ["watch","wristwatch"].includes(norm(state.np[24])) ? ok() : bad('Expected "watch"');
+  items[25] = ["thermometer"].includes(norm(state.np[25])) ? ok() : bad('Expected "thermometer"');
+  items[26] = ["dictionary"].includes(norm(state.np[26])) ? ok() : bad('Expected "dictionary"');
+
+  // 27-29 similarities — keyword based, else review
+  const kw27=["vehicle","transport","transportation","travel","ride","machine"];
+  const kw28=["measure","measuring","instrument","tool"];
+  const kw29=["flower","flowers","plant","plants"];
+  items[27] = kw27.some(k=>norm(state.np[27]).includes(k)) ? ok() : review("Look for the category: both are modes of transportation");
+  items[28] = kw28.some(k=>norm(state.np[28]).includes(k)) ? ok() : review("Look for the category: both are measuring instruments");
+  items[29] = kw29.some(k=>norm(state.np[29]).includes(k)) ? ok() : review("Look for the category: both are flowers");
+
+  // 30 fluency
+  const words = (state.np[30]||"").split(/[,\n]/).map(w=>norm(w)).filter(Boolean);
+  const uniq = [...new Set(words)];
+  items[30] = uniq.length>=11 ? ok(`${uniq.length} named`) : bad(`${uniq.length} named — target ≥11`);
+
+  // 31-35 executive
+  items[31] = norm(state.np[31]).replace(/\s/g,"")==="e4" || norm(state.np[31])==="e4" ? ok() : bad('Expected "E4"');
+  items[32] = norm(state.np[32])==="9" ? ok() : bad('Expected "9" (only odd number)');
+  const kw33=["raise","right hand","hand"];
+  items[33] = kw33.some(k=>norm(state.np[33]).includes(k)) ? ok() : bad('Expected "raise right hand"');
+  items[34] = ["sound","hearing","hear"].includes(norm(state.np[34])) ? ok() : bad('Expected "Sound / Hearing"');
+  items[35] = ["selfish","stingy","greedy","miserly"].includes(norm(state.np[35])) ? ok() : bad('Expected "Selfish / Stingy"');
+
+  // 36-40 delayed recall
+  REG_WORDS.forEach((w,i)=>{ const n=36+i; items[n] = norm(state.np[n])===norm(w) ? ok() : bad(`Expected "${w}"`); });
+
+  function ok(note){ return {status:'ok', note:note||''}; }
+  function bad(note){ return {status:'bad', note:note||''}; }
+  function review(note){ return {status:'review', note:note||''}; }
+
+  const domains = [
+    {name:"Orientation", range:[1,10], max:10},
+    {name:"Registration", range:[11,15], max:5},
+    {name:"Attention & Working Memory", range:[16,23], max:8},
+    {name:"Language & Abstraction", range:[24,30], max:7},
+    {name:"Executive Function", range:[31,35], max:5},
+    {name:"Delayed Recall", range:[36,40], max:5},
+  ];
+  domains.forEach(d=>{
+    let score=0, reviewCount=0;
+    for(let n=d.range[0]; n<=d.range[1]; n++){
+      if(items[n].status==='ok') score++;
+      if(items[n].status==='review') reviewCount++;
+    }
+    d.score=score; d.reviewCount=reviewCount;
+  });
+  const total = domains.reduce((a,d)=>a+d.score,0);
+  return {items, domains, total, max:40};
+}
+
+/* ---------- Evaluation algorithm ----------
+   Turns raw domain scores into banded interpretations.
+   Steps:
+   1. For each domain, exclude "review" items (no objective right answer,
+      e.g. open-ended similarities, location fields) from the denominator
+      so they can't silently drag the score down — they're reported
+      separately as a confidence note instead.
+   2. Compute an adjusted percentage per domain and map it to a 4-tier band.
+   3. Roll domains into a composite percentage across the whole battery.
+   4. Map the composite to an overall band + plain-language recommendation.
+   5. Track a "confidence index" — the share of the battery that was
+      objectively auto-gradable — so a low-confidence result reads as
+      "answer more items directly" rather than "cause for concern".
+   This is a heuristic study aid, not a validated clinical instrument or
+   a diagnosis — bands are illustrative cut-points only. -------------- */
+const DOMAIN_BANDS = [
+  {min:0.90, key:"intact",   label:"Intact",             tone:"ok"},
+  {min:0.70, key:"normal",   label:"Within normal range", tone:"ok"},
+  {min:0.50, key:"mild",     label:"Mild concern",        tone:"review"},
+  {min:0,    key:"sig",      label:"Significant concern", tone:"bad"},
+];
+const OVERALL_BANDS = [
+  {min:0.90, label:"No significant concerns noted", tone:"ok",
+    note:"Performance across domains is consistent with an intact screening profile."},
+  {min:0.75, label:"Within normal limits", tone:"ok",
+    note:"Minor variability across domains; nothing here stands out on its own."},
+  {min:0.60, label:"Mild concerns — consider re-screening", tone:"review",
+    note:"One or more domains scored below the typical range. Re-take that section, and note whether the pattern repeats."},
+  {min:0,    label:"Below expected range", tone:"bad",
+    note:"Multiple domains scored low. On a real intake this pattern would prompt a follow-up with a licensed clinician — treat this practice result the same way rather than self-diagnosing."},
+];
+function bandFor(list, pct){ return list.find(b=>pct>=b.min) || list[list.length-1]; }
+
+function evaluateNeuropsych(np){
+  let adjTotal=0, adjMax=0, reviewTotal=0;
+  const domainEval = np.domains.map(d=>{
+    const gradable = d.max - d.reviewCount;
+    const pct = gradable>0 ? d.score/gradable : null; // null = fully ungraded domain
+    const band = pct===null ? {label:"Not auto-gradable", tone:"review", key:"na"} : bandFor(DOMAIN_BANDS, pct);
+    adjTotal += d.score; adjMax += gradable; reviewTotal += d.reviewCount;
+    return {...d, gradable, pct, band};
+  });
+  const compositePct = adjMax>0 ? adjTotal/adjMax : 0;
+  const overall = bandFor(OVERALL_BANDS, compositePct);
+  const confidence = np.max>0 ? Math.round(100*(np.max-reviewTotal)/np.max) : 100;
+  const flagged = domainEval.filter(d=>d.band.tone!=='ok');
+  return {domainEval, compositePct, overall, confidence, flagged};
+}
+
+/* =================== RESULTS =================== */
+function renderResults(){
+  const frag = document.createDocumentFragment();
+  frag.appendChild(el(`
+    <div class="section-head">
+      <p class="kicker">Booklet Summary</p>
+      <h2>Results &amp; Self-Review</h2>
+      <p>Auto-scored where an objective answer exists. Behavioral and sentence-completion items are self-report tools, not pass/fail measures — they're shown here for your own reflection.</p>
+    </div>
+  `));
+
+  const cog = scoreCognitive();
+  const beh = scoreBehavioral();
+  const np = scoreNeuropsych();
+
+  const cards = el(`<div class="score-cards"></div>`);
+  const cogPct = Math.round(100*cog.correct/cog.total);
+  cards.appendChild(el(`<div class="score-card">
+      <div class="stamp ${cogPct>=70?'pass':''}">${cogPct>=70?'STRONG':'REVIEW'}</div>
+      <div class="dom">Cognitive &amp; Aptitude</div>
+      <div class="val">${cog.correct}<span> / ${cog.total}</span></div>
+    </div>`));
+  cards.appendChild(el(`<div class="score-card">
+      <div class="dom">Behavioral Inventory</div>
+      <div class="val">${beh.answered}<span> / ${beh.total} answered</span></div>
+      <div class="flow-count"><span class="chip">True: ${beh.t}</span><span class="chip">False: ${beh.f}</span></div>
+    </div>`));
+  const npPct = Math.round(100*np.total/np.max);
+  cards.appendChild(el(`<div class="score-card">
+      <div class="stamp ${npPct>=70?'pass':''}">${npPct>=70?'STRONG':'REVIEW'}</div>
+      <div class="dom">Neuropsych Battery</div>
+      <div class="val">${np.total}<span> / ${np.max}</span></div>
+    </div>`));
+  frag.appendChild(cards);
+
+  if(beh.consistencyFlag){
+    frag.appendChild(el(`<div class="note">Item 40 ("I have never told a lie in my entire life") was marked True. This is a built-in consistency check — very few honest respondents endorse this literally, so evaluators may flag it as a social-desirability response worth a second look, not as a negative trait in itself.</div>`));
+  }
+
+  const behEval = evaluateBehavioral();
+  frag.appendChild(el(`<div class="subhead">Behavioral &amp; Personality Inventory — overall evaluation</div>`));
+  frag.appendChild(el(`
+    <div class="score-card" style="max-width:560px;">
+      <div class="stamp ${behEval.overall.tone==='ok'?'pass':''}">${behEval.overall.label.split('—')[0].trim()}</div>
+      <div class="dom">Composite · ${Math.round(behEval.compositePct*100)}% keyed-direction alignment</div>
+      <div class="val" style="font-size:22px;">${behEval.overall.label}</div>
+      <p style="font-size:12.5px;color:var(--ink-soft);margin:8px 0 0;line-height:1.5;">${behEval.overall.note}</p>
+      <div class="flow-count">
+        <span class="chip">${behEval.confidence}% of items answered</span>
+        <span class="chip">${behEval.criticalFlags.length ? behEval.criticalFlags.length+' item(s) for follow-up' : 'No follow-up items flagged'}</span>
+      </div>
+    </div>`));
+  frag.appendChild(el(`<div class="note">Each of the 50 items is keyed to the response generally considered adaptive for service work (e.g. True on "I follow rules…", False on "I hold grudges…"). Items are grouped into five trait clusters and scored only against items you actually answered. This is a self-reflection aid modeled on how uniformed-service inventories are structured — it is not a validated personality test, and real screening decisions are made by a psychologist reviewing the full pattern, not a percentage.</div>`));
+
+  frag.appendChild(el(`<div class="subhead">Behavioral Inventory — trait clusters</div>`));
+  const clusterGrid = el(`<div class="score-cards"></div>`);
+  behEval.clusterEval.forEach(c=>{
+    clusterGrid.appendChild(el(`<div class="score-card">
+      <div class="dom">${c.name}</div>
+      <div class="val" style="font-size:22px;">${c.adaptive}<span> / ${c.answered || c.total} keyed</span></div>
+      <div class="grade-tag ${c.band.tone==='ok'?'ok':c.band.tone==='bad'?'bad':'review'}" style="margin-left:0;margin-top:8px;">${c.band.label}${c.pct!==null?` · ${Math.round(c.pct*100)}%`:''}</div>
+    </div>`));
+  });
+  frag.appendChild(clusterGrid);
+
+  if(behEval.criticalFlags.length){
+    frag.appendChild(el(`<div class="subhead">Behavioral Inventory — items for follow-up discussion</div>`));
+    frag.appendChild(el(`<div class="note">These items are set aside from the cluster scores above and never auto-labeled with a diagnosis. In a real intake, a single flagged item here is simply a prompt for the examiner to ask a direct, supportive question.</div>`));
+    behEval.criticalFlags.forEach(f=>{
+      frag.appendChild(el(`<div class="review-item">
+        <div class="lbl">Item ${f.n} · "${f.text}"</div>
+        <div class="val">${f.note}</div>
+      </div>`));
+    });
+  }
+
+  frag.appendChild(el(`<div class="subhead">Part I — Cognitive breakdown by category</div>`));
+  const subGrid = el(`<div class="score-cards"></div>`);
+  Object.entries(cog.bySub).forEach(([sub,v])=>{
+    subGrid.appendChild(el(`<div class="score-card"><div class="dom">${sub}</div><div class="val" style="font-size:22px;">${v.correct}<span> / ${v.total}</span></div></div>`));
+  });
+  frag.appendChild(subGrid);
+
+  frag.appendChild(el(`<div class="subhead">Part I — Item review</div>`));
+  COGNITIVE.forEach(item=>{
+    const block = el(`<div class="q-block">
+      <div class="q-head"><div class="q-num">${item.n}</div><div class="q-text">${item.q}</div></div>
+      <div class="opts"></div>
+    </div>`);
+    const optsWrap = block.querySelector('.opts');
+    item.opts.forEach((optText, idx)=>{
+      const letter = "ABCD"[idx];
+      let cls='';
+      if(idx===item.correct) cls='correct';
+      else if(state.cog[item.n]===idx) cls='incorrect';
+      optsWrap.appendChild(el(`<div class="opt ${cls}"><div class="bubble">${letter}</div><div>${optText}</div></div>`));
+    });
+    frag.appendChild(block);
+  });
+
+  const evalResult = evaluateNeuropsych(np);
+
+  frag.appendChild(el(`<div class="subhead">Neuropsych Battery — overall evaluation</div>`));
+  frag.appendChild(el(`
+    <div class="score-card" style="max-width:520px;">
+      <div class="stamp ${evalResult.overall.tone==='ok'?'pass':''}">${evalResult.overall.label.split('—')[0].trim()}</div>
+      <div class="dom">Composite · ${Math.round(evalResult.compositePct*100)}% of gradable items</div>
+      <div class="val" style="font-size:22px;">${evalResult.overall.label}</div>
+      <p style="font-size:12.5px;color:var(--ink-soft);margin:8px 0 0;line-height:1.5;">${evalResult.overall.note}</p>
+      <div class="flow-count">
+        <span class="chip">Confidence: ${evalResult.confidence}% auto-gradable</span>
+        <span class="chip">${evalResult.flagged.length ? evalResult.flagged.length+' domain(s) flagged' : 'No domains flagged'}</span>
+      </div>
+    </div>`));
+  frag.appendChild(el(`<div class="note">This composite is a heuristic study aid built from simple cut-points (≥90% intact · ≥70% normal · ≥50% mild concern · below that, significant concern) — it is not a validated clinical score. Items without a single objective answer (open-ended similarities, location fields) are excluded from the percentage rather than counted wrong, and are reported instead as a confidence figure.</div>`));
+
+  frag.appendChild(el(`<div class="subhead">Neuropsych Battery — domain scores</div>`));
+  const domGrid = el(`<div class="score-cards"></div>`);
+  evalResult.domainEval.forEach(d=>{
+    domGrid.appendChild(el(`<div class="score-card">
+      <div class="dom">${d.name}</div>
+      <div class="val" style="font-size:22px;">${d.score}<span> / ${d.max}</span></div>
+      <div class="grade-tag ${d.band.tone==='ok'?'ok':d.band.tone==='bad'?'bad':'review'}" style="margin-left:0;margin-top:8px;">${d.band.label}${d.pct!==null?` · ${Math.round(d.pct*100)}%`:''}</div>
+      ${d.reviewCount?`<div class="grade-tag review" style="margin-left:0;">${d.reviewCount} excluded — self/examiner review</div>`:''}
+    </div>`));
+  });
+  frag.appendChild(domGrid);
+
+  frag.appendChild(el(`<div class="subhead">Neuropsych Battery — item notes</div>`));
+  Object.entries(np.items).forEach(([n,r])=>{
+    if(r.status==='ok') return; // only show items needing attention, keep list focused
+    const tagClass = r.status==='bad' ? 'bad':'review';
+    frag.appendChild(el(`<div class="review-item">
+      <div class="lbl">Item ${n} · your answer: "${state.np[n]||'(blank)'}"</div>
+      <div class="grade-tag ${tagClass}" style="margin-left:0;">${r.note||(r.status==='bad'?'Incorrect':'Needs review')}</div>
+    </div>`));
+  });
+
+  frag.appendChild(el(`<div class="subhead">Part III — Sentence completion (self-review)</div>`));
+  SCT.forEach(item=>{
+    frag.appendChild(el(`<div class="review-item">
+      <div class="lbl">${item.n}. ${item.stem} …</div>
+      <div class="val">${(state.sct[item.n]||'(no response)')}</div>
+    </div>`));
+  });
+
+  const restartRow = el(`<div class="btn-row">
+    <button class="btn ghost" id="back-np">← Back to Neuropsych</button>
+    <div></div>
+    <button class="btn" id="restart">Start a fresh booklet</button>
+  </div>`);
+  restartRow.querySelector('#back-np').addEventListener('click', ()=>{ state.tab='np'; render(); window.scrollTo({top:0,behavior:'smooth'}); });
+  restartRow.querySelector('#restart').addEventListener('click', ()=>{
+    if(confirm("This clears all answers in this session. Continue?")){
+      Object.assign(state, {started:false, tab:"cover", cog:{}, beh:{}, sct:{}, np:{}});
+      clearInterval(timerInterval);
+      render();
+    }
+  });
+  frag.appendChild(restartRow);
+
+  const container = el(`<div></div>`);
+  container.appendChild(frag);
+  return container;
+}
+
+render();
+</script>
+</body>
+</html>
